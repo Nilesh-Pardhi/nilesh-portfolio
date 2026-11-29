@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ICC Men's Cricket World Cup 2023 Analysis | Nilesh Pardhi</title>
-  
-  <meta name="description" content="ICC Cricket World Cup 2023 End-to-End Sports Analytics Case Study by Nilesh Pardhi using Python, SQL, and Power BI.">
+  <title>ICC Cricket World Cup 2023 Analysis | Case Study — Nilesh Pardhi</title>
+
+  <meta name="description" content="Detailed Data Analytics Case Study of the ICC Cricket World Cup 2023 by Nilesh Pardhi using Python, Pandas, SQL, and Power BI.">
   <meta name="author" content="Nilesh Pardhi">
 
   <!-- Favicon -->
@@ -27,190 +27,261 @@
 
   <!-- Master Center Container -->
   <main class="cs-main-wrapper">
-    
+
     <!-- Top Back Navigation -->
     <div class="cs-top-bar">
       <a href="index.html#projects" class="cs-back-btn" aria-label="Back to Portfolio">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
           <line x1="19" y1="12" x2="5" y2="12"></line>
           <polyline points="12 19 5 12 12 5"></polyline>
         </svg>
         <span>Back to Portfolio</span>
       </a>
+
+      <a href="https://github.com/Nilesh-Pardhi/ICC-World-Cup-2023-Analysis.git" target="_blank" rel="noopener noreferrer" class="cs-back-btn">
+        <span>GitHub Repo</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+      </a>
     </div>
+
+    <!-- Sticky Section Sub-Navigation -->
+    <nav class="cs-subnav" aria-label="Case Study Sections">
+      <a href="#overview" class="cs-subnav-link active">Overview</a>
+      <a href="#problem-objective" class="cs-subnav-link">Problem &amp; Objective</a>
+      <a href="#dataset-cleaning" class="cs-subnav-link">Dataset &amp; Cleaning</a>
+      <a href="#workflow-sql" class="cs-subnav-link">Workflow &amp; SQL</a>
+      <a href="#kpis-visuals" class="cs-subnav-link">KPIs &amp; Visuals</a>
+      <a href="#insights-outcome" class="cs-subnav-link">Insights &amp; Outcome</a>
+    </nav>
 
     <!-- Executive Case Study Card -->
     <article class="cs-card-container">
-      
-      <!-- Top Project Dashboard Image -->
-      <div class="cs-hero-image-wrap">
-        <img 
-          src="assets/cricket-dashboard.jpg" 
-          alt="ICC Men's Cricket World Cup 2023 Power BI Dashboard" 
-          class="cs-hero-image"
-          loading="eager"
-        >
-      </div>
 
-      <!-- Category & Status Pills Row -->
-      <div class="cs-pills-row">
-        <span class="cs-pill cs-pill-purple">DATA ANALYTICS / SPORTS</span>
-        <span class="cs-pill cs-pill-green">
-          <span class="cs-live-dot"></span>
-          LIVE DASHBOARD
-        </span>
-        <span class="cs-pill cs-pill-blue">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-          RESPONSIVE
-        </span>
-      </div>
+      <!-- 1. Project Overview -->
+      <section id="overview" class="cs-section">
+        <div class="cs-hero-image-wrap">
+          <img
+            src="assets/cricket-dashboard.jpg"
+            alt="ICC Cricket World Cup 2023 Power BI Dashboard"
+            class="cs-hero-image"
+            loading="eager"
+          >
+        </div>
 
-      <!-- Title & Subtitle -->
-      <h1 class="cs-title">ICC Cricket World Cup 2023 Analysis</h1>
-      <h2 class="cs-subtitle">End-to-End Sports Analytics &amp; Tactical Intelligence Platform</h2>
+        <div class="cs-pills-row">
+          <span class="cs-pill cs-pill-accent">SPORTS ANALYTICS CASE STUDY</span>
+          <span class="cs-pill cs-pill-green">
+            <span class="cs-live-dot" aria-hidden="true"></span>
+            END-TO-END PIPELINE
+          </span>
+          <span class="cs-pill cs-pill-neutral">PYTHON &bull; SQL &bull; POWER BI</span>
+        </div>
 
-      <!-- Meta Info -->
-      <div class="cs-meta-row">
-        <span class="cs-meta-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-          Duration: 3 Weeks
-        </span>
-        <span class="cs-meta-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-          Dataset: 48 Matches &bull; 26,118 Deliveries &bull; 10 Teams
-        </span>
-      </div>
+        <h1 class="cs-title">ICC Cricket World Cup 2023 Analysis</h1>
+        <h2 class="cs-subtitle">Match Performance, Phase Dynamics &amp; Tournament Intelligence</h2>
 
-      <!-- Project Overview Text -->
-      <p class="cs-overview-text">
-        <strong>ICC Men's Cricket World Cup 2023 Analysis</strong> is a comprehensive sports analytics and business intelligence project. It aggregates match records, ball-by-ball delivery telemetry, and tournament standings across <strong>48 matches</strong>, turning raw cricket data into deep, actionable insights on team momentum, player performance, and match phase dynamics.
-      </p>
+        <div class="cs-meta-row">
+          <span class="cs-meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            Scope: 48 Matches &bull; 26,118 Deliveries &bull; 10 Teams
+          </span>
+          <span class="cs-meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            Role: Data Cleaning, SQL Modeling &amp; BI Dashboarding
+          </span>
+        </div>
 
-      <!-- Problem & Solution Cards (Side-by-Side) -->
-      <div class="cs-ps-grid">
-        
-        <!-- Problem Box -->
-        <div class="cs-ps-box problem">
-          <div class="cs-ps-header problem">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-            <span>PROBLEM</span>
+        <div class="cs-group">
+          <h3 class="cs-group-title">1. PROJECT OVERVIEW</h3>
+          <p class="cs-overview-text">
+            <strong>ICC Cricket World Cup 2023 Analysis</strong> is an end-to-end sports analytics project examining all <strong>48 matches</strong> and <strong>26,118 ball-by-ball deliveries</strong> from the 2023 tournament. The project transforms raw match and delivery logs into structured SQL tables and an interactive Power BI dashboard to evaluate team consistency, batting &amp; bowling impact, and match-phase scoring patterns.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Business Problem & 3. Objective -->
+      <section id="problem-objective" class="cs-section">
+        <div class="cs-ps-grid">
+          <div class="cs-ps-box problem">
+            <div class="cs-ps-header problem">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <span>2. BUSINESS PROBLEM</span>
+            </div>
+            <p class="cs-ps-body">
+              Standard tournament scorecards highlight final match totals and points tables, but fail to explain <em>how</em> matches are won across phases (Powerplay, Middle, Death overs), how toss decisions perform across venues, or which batters and bowlers deliver consistent impact under pressure.
+            </p>
           </div>
-          <p class="cs-ps-body">
-            Cricket broadcast and post-match commentary focus on static aggregate scores without explaining underlying tactical drivers. Analysts lacked clear data on phase-wise scoring rates, bowler death-over economy, and the statistical impact of dew on chasing teams across Indian venues.
+
+          <div class="cs-ps-box solution">
+            <div class="cs-ps-header solution">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <span>3. OBJECTIVE</span>
+            </div>
+            <p class="cs-ps-body">
+              Build a clean, relational analytics pipeline using Python, SQL, and Power BI to quantify phase-wise scoring rates, compare batting/bowling leaders, evaluate toss and venue effects, and present tournament insights in an interactive executive dashboard.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Dataset Overview & 5. Data Cleaning Process & 6. Tools Used -->
+      <section id="dataset-cleaning" class="cs-section">
+        <div class="cs-group">
+          <h3 class="cs-group-title">4. DATASET OVERVIEW</h3>
+          <p class="cs-desc-text">
+            The analysis combines two core relational datasets covering the entire 2023 tournament: a <strong>match summary table</strong> (48 matches, venues, toss decisions, winners, margins) and a <strong>ball-by-ball delivery table</strong> (26,118 deliveries capturing over/ball numbers, batter, bowler, runs scored, extras, and wickets).
           </p>
         </div>
 
-        <!-- Solution Box -->
-        <div class="cs-ps-box solution">
-          <div class="cs-ps-header solution">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"></path></svg>
-            <span>SOLUTION</span>
+        <div class="cs-group">
+          <h3 class="cs-group-title">5. DATA CLEANING PROCESS</h3>
+          <div class="cs-features-grid">
+            <div class="cs-feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Standardized team names and stadium/venue labels across all 48 match records</span>
+            </div>
+            <div class="cs-feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Handled missing dismissal fields and separated extras (wides, no-balls, byes)</span>
+            </div>
+            <div class="cs-feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Engineered <code>match_phase</code> buckets: Powerplay (1–10), Middle (11–40), Death (41–50)</span>
+            </div>
+            <div class="cs-feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Validated composite keys <code>(match_id, inning, over, ball)</code> to prevent duplicates</span>
+            </div>
           </div>
-          <p class="cs-ps-body">
-            Built an end-to-end analytics pipeline: cleaned 26,118 delivery records with Python, engineered match phases (Powerplay, Middle, Death), modeled a normalized MySQL database for complex queries, and designed an interactive Power BI dashboard with dynamic slicers and KPI cards.
+        </div>
+
+        <div class="cs-group">
+          <h3 class="cs-group-title">6. TOOLS USED</h3>
+          <div class="cs-tech-list">
+            <span class="cs-tech-item">Python</span>
+            <span class="cs-tech-item">Pandas</span>
+            <span class="cs-tech-item">NumPy</span>
+            <span class="cs-tech-item">Matplotlib</span>
+            <span class="cs-tech-item">SQL</span>
+            <span class="cs-tech-item">MySQL</span>
+            <span class="cs-tech-item">Power BI</span>
+            <span class="cs-tech-item">Jupyter Notebook</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Analysis Workflow & 8. SQL Analysis -->
+      <section id="workflow-sql" class="cs-section">
+        <div class="cs-group">
+          <h3 class="cs-group-title">7. ANALYSIS WORKFLOW</h3>
+          <p class="cs-desc-text">
+            <strong>Stage 1 (Ingestion &amp; Cleaning):</strong> Loaded raw CSV files into Pandas to audit nulls, data types, and naming consistency. &rarr;
+            <strong>Stage 2 (Feature Engineering):</strong> Derived match phases, boundary indicators, and legal delivery flags. &rarr;
+            <strong>Stage 3 (SQL Analysis):</strong> Imported cleaned tables into MySQL and wrote analytical queries using CTEs, joins, and window functions. &rarr;
+            <strong>Stage 4 (Power BI Reporting):</strong> Modeled a star schema with DAX measures and interactive slicers by team, venue, and player.
           </p>
         </div>
 
-      </div>
-
-      <!-- Key Features -->
-      <div class="cs-group">
-        <h3 class="cs-group-title">KEY FEATURES</h3>
-        <div class="cs-features-grid">
-          
-          <div class="cs-feature-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <span>Ball-by-ball analysis across 26,118 deliveries and 48 matches</span>
+        <div class="cs-group">
+          <h3 class="cs-group-title">8. SQL ANALYSIS</h3>
+          <div class="cs-code-wrapper">
+            <button type="button" class="cs-copy-code-btn">Copy SQL</button>
+            <pre class="cs-code-block"><code>-- Phase-wise Tournament Scoring Rate &amp; Wickets using CTE
+WITH MatchPhases AS (
+  SELECT
+    match_id,
+    batting_team,
+    CASE
+      WHEN over_num BETWEEN 1 AND 10 THEN 'Powerplay (1-10)'
+      WHEN over_num BETWEEN 11 AND 40 THEN 'Middle Overs (11-40)'
+      ELSE 'Death Overs (41-50)'
+    END AS match_phase,
+    total_runs,
+    is_wicket
+  FROM world_cup_deliveries
+)
+SELECT
+  match_phase,
+  ROUND(SUM(total_runs) * 6.0 / COUNT(*), 2) AS run_rate_per_over,
+  SUM(is_wicket) AS wickets_lost
+FROM MatchPhases
+GROUP BY match_phase
+ORDER BY run_rate_per_over DESC;</code></pre>
           </div>
-
-          <div class="cs-feature-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <span>Phase segmentation: Powerplay (1–10), Middle (11–40), Death (41–50)</span>
-          </div>
-
-          <div class="cs-feature-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <span>Venue scoring patterns &amp; second-innings dew impact evaluation</span>
-          </div>
-
-          <div class="cs-feature-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <span>Advanced SQL queries using CTEs, Window Functions &amp; Aggregations</span>
-          </div>
-
-          <div class="cs-feature-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <span>Interactive Power BI dashboard with dynamic slicers &amp; KPI cards</span>
-          </div>
-
-          <div class="cs-feature-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <span>Player performance tracking: Kohli (765 runs) &amp; Shami (24 wickets)</span>
-          </div>
-
-          <div class="cs-feature-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <span>Toss decision &amp; match outcome correlation analysis</span>
-          </div>
-
-          <div class="cs-feature-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <span>Cleaned, validated CSV datasets prepared for relational modeling</span>
-          </div>
-
         </div>
-      </div>
+      </section>
 
-      <!-- Tech Stack -->
-      <div class="cs-group">
-        <h3 class="cs-group-title">TECH STACK</h3>
-        <div class="cs-tech-list">
-          <span class="cs-tech-item">Python</span>
-          <span class="cs-tech-item">Pandas</span>
-          <span class="cs-tech-item">NumPy</span>
-          <span class="cs-tech-item">Matplotlib</span>
-          <span class="cs-tech-item">MySQL</span>
-          <span class="cs-tech-item">SQL</span>
-          <span class="cs-tech-item">Power BI</span>
-          <span class="cs-tech-item">Jupyter Notebook</span>
+      <!-- 9. Key KPIs & 10. Visualizations -->
+      <section id="kpis-visuals" class="cs-section">
+        <div class="cs-group">
+          <h3 class="cs-group-title">9. KEY KPIs TRACKED</h3>
+          <div class="cs-kpi-grid">
+            <div class="cs-kpi-card">
+              <span class="cs-kpi-label">Matches Analyzed</span>
+              <span class="cs-kpi-val">48</span>
+            </div>
+            <div class="cs-kpi-card">
+              <span class="cs-kpi-label">Deliveries Processed</span>
+              <span class="cs-kpi-val">26,118</span>
+            </div>
+            <div class="cs-kpi-card">
+              <span class="cs-kpi-label">Top Run Scorer</span>
+              <span class="cs-kpi-val">765 Runs</span>
+            </div>
+            <div class="cs-kpi-card">
+              <span class="cs-kpi-label">Top Wicket Taker</span>
+              <span class="cs-kpi-val">24 Wickets</span>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <!-- Architecture -->
-      <div class="cs-group">
-        <h3 class="cs-group-title">ARCHITECTURE</h3>
-        <p class="cs-desc-text">
-          4-Stage Data Pipeline: <strong>Raw Telemetry Ingestion</strong> (matches &amp; 26,118 deliveries) &rarr; <strong>Python ETL</strong> (Pandas data cleaning &amp; <code>match_phase</code> feature engineering) &rarr; <strong>MySQL Relational DB</strong> (normalized schema, CTEs, Window Functions) &rarr; <strong>Power BI Presentation</strong> (star schema, custom DAX measures, dynamic slicers).
-        </p>
-      </div>
+        <div class="cs-group">
+          <h3 class="cs-group-title">10. VISUALIZATIONS</h3>
+          <p class="cs-desc-text">
+            The Power BI dashboard integrates tournament KPI cards, team win-loss breakdowns, phase-wise run-rate comparisons, batting &amp; bowling leaderboards (Virat Kohli 765 runs, Mohammed Shami 24 wickets), and venue-level scoring filters.
+          </p>
+        </div>
+      </section>
 
-      <!-- Challenges Faced -->
-      <div class="cs-group">
-        <h3 class="cs-group-title">&#9889; CHALLENGES FACED</h3>
-        <p class="cs-desc-text">
-          Designing composite keys <code>(match_id, inning, over_num, ball_num)</code> to enforce uniqueness across 26,118 deliveries without double-counting extras; formulating SQL CTEs to calculate accurate phase-wise run rates during shortened innings; and standardizing stadium naming discrepancies across Indian state jurisdictions.
-        </p>
-      </div>
+      <!-- 11. Insights, 12. Business Recommendations, 13. Project Outcome, 14. GitHub Link -->
+      <section id="insights-outcome" class="cs-section">
+        <div class="cs-group">
+          <h3 class="cs-group-title">11. KEY INSIGHTS</h3>
+          <ul class="cs-bullet-list">
+            <li>Winning teams consistently accelerated scoring in the <strong>Death Overs (41–50)</strong> while preserving wickets through the Middle Overs (11–40).</li>
+            <li>Top-order batting consistency (led by Virat Kohli with 765 runs) and middle/death-over strike bowling (led by Mohammed Shami with 24 wickets) strongly separated semifinalists from the rest of the table.</li>
+            <li>Venue conditions significantly influenced first-innings par scores and chasing success rates across Indian stadiums.</li>
+          </ul>
+        </div>
 
-      <!-- My Contribution -->
-      <div class="cs-group">
-        <h3 class="cs-group-title">MY CONTRIBUTION</h3>
-        <p class="cs-desc-text">
-          Extracted and cleaned the delivery datasets in Pandas, engineered domain features (over numbers and match phases), designed the normalized relational schema in MySQL, authored production SQL analytical queries, and built the complete interactive Power BI dashboard with KPI scorecards and tournament standings.
-        </p>
-      </div>
+        <div class="cs-group">
+          <h3 class="cs-group-title">12. ANALYTICAL RECOMMENDATIONS</h3>
+          <ul class="cs-bullet-list">
+            <li>Prioritize wicket preservation in overs 11–35 to unlock high-tempo acceleration during overs 41–50.</li>
+            <li>Align bowling rotation strategy with venue pitch behavior—deploying strike pacers in powerplay/death phases and economical spinners in middle overs.</li>
+          </ul>
+        </div>
 
-      <!-- Action Buttons Row -->
-      <div class="cs-action-bar">
-        <a href="https://github.com/Nilesh-Pardhi/icc-world-cup-2023-analysis" target="_blank" rel="noopener noreferrer" class="cs-btn-primary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"></path></svg>
-          <span>View on GitHub</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-        </a>
-      </div>
+        <div class="cs-group">
+          <h3 class="cs-group-title">13. PROJECT OUTCOME</h3>
+          <p class="cs-desc-text">
+            Delivered a reproducible Python + MySQL analytics workflow and an interactive Power BI dashboard capable of slicing tournament performance by team, match phase, venue, and individual player.
+          </p>
+        </div>
+
+        <!-- 14. GitHub Link -->
+        <div class="cs-action-bar">
+          <a href="https://github.com/Nilesh-Pardhi/ICC-World-Cup-2023-Analysis.git" target="_blank" rel="noopener noreferrer" class="cs-btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"></path></svg>
+            <span>14. View Full Repository on GitHub</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
+        </div>
+      </section>
 
     </article>
   </main>
 
+  <script type="module" src="js/case-study.js"></script>
 </body>
 </html>

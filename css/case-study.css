@@ -7,29 +7,29 @@
  */
 
 :root {
-  --cs-bg-black: #050711;
-  --cs-bg-card: rgba(13, 17, 34, 0.92);
-  --cs-bg-card-subtle: rgba(255, 255, 255, 0.03);
-  
-  --cs-border-subtle: rgba(255, 255, 255, 0.08);
-  --cs-border-hover: rgba(129, 140, 248, 0.35);
+  --cs-bg-black: #080A0F;
+  --cs-bg-card: #171C26;
+  --cs-bg-card-subtle: #11151D;
 
-  --cs-purple: #8b5cf6;
-  --cs-purple-light: #a78bfa;
-  --cs-indigo: #6366f1;
-  --cs-indigo-light: #818cf8;
+  --cs-border-subtle: #292F3B;
+  --cs-border-hover: rgba(230, 57, 70, 0.45);
+
+  --cs-purple: #7C3AED;
+  --cs-purple-light: #A78BFA;
+  --cs-indigo: #E63946;
+  --cs-indigo-light: #FF5A67;
   --cs-teal: #34d399;
   --cs-green: #22c55e;
-  --cs-cyan: #38bdf8;
-  --cs-red: #ef4444;
-  --cs-red-light: #f87171;
+  --cs-cyan: #CBD5E1;
+  --cs-red: #E63946;
+  --cs-red-light: #FCA5A5;
 
   --cs-text-white: #FFFFFF;
   --cs-text-light: #E2E8F0;
-  --cs-text-muted: #94A3B8;
-  --cs-text-dim: #64748B;
+  --cs-text-muted: #A1A1AA;
+  --cs-text-dim: #71717A;
 
-  --cs-font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --cs-font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --cs-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --cs-font-mono: 'JetBrains Mono', monospace;
 }
@@ -463,5 +463,152 @@ body.case-study-body {
   }
   .cs-btn-primary, .cs-btn-ghost {
     justify-content: center;
+  }
+}
+
+/* Sticky Sub-Navigation */
+.cs-subnav {
+  position: sticky;
+  top: 12px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 12px;
+  margin-bottom: 18px;
+  background: rgba(21, 24, 29, 0.92);
+  border: 1px solid var(--cs-border-subtle);
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.cs-subnav-link {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cs-text-muted);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.cs-subnav-link:hover {
+  color: #FFFFFF;
+}
+
+.cs-subnav-link.active {
+  background: #DC2626;
+  color: #FFFFFF;
+}
+
+.cs-section {
+  scroll-margin-top: 84px;
+  margin-bottom: 28px;
+}
+
+.cs-section:last-child {
+  margin-bottom: 0;
+}
+
+.cs-pill-accent {
+  background: rgba(220, 38, 38, 0.16);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  color: #FCA5A5;
+}
+
+.cs-pill-neutral {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #E2E8F0;
+}
+
+/* KPI Grid */
+.cs-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.cs-kpi-card {
+  background: #0B0D10;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cs-kpi-label {
+  font-size: 0.75rem;
+  color: var(--cs-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cs-kpi-val {
+  font-family: var(--cs-font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+/* SQL Code Block */
+.cs-code-wrapper {
+  position: relative;
+  background: #0B0D10;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cs-copy-code-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: #F8FAFC;
+  font-family: var(--cs-font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cs-copy-code-btn:hover {
+  background: #DC2626;
+  border-color: #DC2626;
+}
+
+.cs-code-block {
+  margin: 0;
+  padding: 18px;
+  overflow-x: auto;
+  font-family: var(--cs-font-mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #E2E8F0;
+}
+
+.cs-bullet-list {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--cs-text-light);
+  line-height: 1.75;
+}
+
+.cs-bullet-list li {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+  .cs-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

@@ -13,11 +13,12 @@ document.addEventListener("DOMContentLoaded", () => {
   initTypingCycle();
   initPhotoTilt();
   initSkillsFilter();
+  initProjectsFilter();
   initProjectModals();
+  initCertModals();
   initContactForm();
   initBackToTop();
   initScrollReveal();
-  initCustomCursor();
 });
 
 /* ==============================================================================
@@ -33,57 +34,150 @@ function initConfigurationBindings() {
     profileImg.src = config.personal.photoPath;
   }
 
-  // Resume Download Button
-  const resumeBtn = document.getElementById("btn-download-resume");
-  if (resumeBtn && config.personal.resumePath) {
-    resumeBtn.setAttribute("href", config.personal.resumePath);
-    resumeBtn.setAttribute("download", config.personal.resumeFileName || "Nilesh_Pardhi_Resume.pdf");
-    resumeBtn.addEventListener("click", () => {
-      showToast("Resume download initiated. Update assets/resume.pdf with your latest version anytime!");
+  // Resume Download Buttons (Navbar, Hero, Mobile Drawer)
+  const resumeBtns = document.querySelectorAll(".btn-resume-download");
+  resumeBtns.forEach(btn => {
+    if (config.personal.resumePath) {
+      btn.setAttribute("href", config.personal.resumePath);
+      btn.setAttribute("download", config.personal.resumeFileName || "Nilesh_Pardhi_Data_Analyst_Resume.pdf");
+    }
+    btn.addEventListener("click", () => {
+      showToast("Downloading resume. Replace assets/resume.pdf with your latest PDF anytime.");
     });
-  }
+  });
 
   // Social Links
-  const linkedinLinks = document.querySelectorAll(".link-linkedin");
-  linkedinLinks.forEach(el => {
+  document.querySelectorAll(".link-linkedin").forEach(el => {
     el.href = config.socialLinks.linkedin || "#";
     el.target = "_blank";
     el.rel = "noopener noreferrer";
   });
 
-  const githubLinks = document.querySelectorAll(".link-github");
-  githubLinks.forEach(el => {
+  document.querySelectorAll(".link-github").forEach(el => {
     el.href = config.socialLinks.github || "#";
     el.target = "_blank";
     el.rel = "noopener noreferrer";
   });
 
-  const emailLinks = document.querySelectorAll(".link-email");
-  emailLinks.forEach(el => {
+  document.querySelectorAll(".link-leetcode").forEach(el => {
+    el.href = config.socialLinks.leetcode || "#";
+    el.target = "_blank";
+    el.rel = "noopener noreferrer";
+  });
+
+  document.querySelectorAll(".link-email").forEach(el => {
     el.href = `mailto:${config.socialLinks.email}`;
   });
 
+  // Phone placeholder binding
+  const phoneEl = document.getElementById("contact-phone-val");
+  if (phoneEl && config.personal.phone) {
+    phoneEl.textContent = config.personal.phone;
+  }
+
   // Project GitHub buttons
-  const cricketGhBtn = document.getElementById("btn-gh-cricket");
-  if (cricketGhBtn) {
-    cricketGhBtn.href = config.projects.cricket.githubUrl || "#";
-    cricketGhBtn.target = "_blank";
-    cricketGhBtn.rel = "noopener noreferrer";
+  const projectBtnMap = {
+    "btn-gh-cricket": config.projects.cricket?.githubUrl,
+    "btn-gh-jobmarket": config.projects.jobMarket?.githubUrl,
+    "btn-gh-superstore": config.projects.superstore?.githubUrl
+  };
+
+  Object.entries(projectBtnMap).forEach(([btnId, url]) => {
+    const btn = document.getElementById(btnId);
+    if (btn && url) {
+      btn.href = url;
+      btn.target = "_blank";
+      btn.rel = "noopener noreferrer";
+    }
+  });
+
+  // Certification lightbox is initialized independently in initCertModals()
+}
+
+function initCertModals() {
+  const certModal = document.getElementById("cert-modal");
+  const certModalCloseBtn = document.getElementById("cert-modal-close-btn");
+  const certModalTitle = document.getElementById("cert-modal-title");
+  const certModalSubtitle = document.getElementById("cert-modal-subtitle");
+  const certModalIdBadge = document.getElementById("cert-modal-id-badge");
+  const certModalImage = document.getElementById("cert-modal-image");
+  const certModalOpenLink = document.getElementById("cert-modal-open-link");
+
+  function openCertModal(cert) {
+    if (!certModal || !cert) return;
+    if (certModalTitle) certModalTitle.textContent = cert.title || "Certificate";
+    if (certModalSubtitle) {
+      const trainerPart = cert.trainer ? ` • Trainer: ${cert.trainer}` : "";
+      certModalSubtitle.textContent = `${cert.issuer || ""}${trainerPart}${cert.date ? ` • ${cert.date}` : ""}`;
+    }
+    if (certModalIdBadge) {
+      certModalIdBadge.textContent = cert.certificateId ? `ID: ${cert.certificateId}` : "Verified";
+    }
+    if (certModalImage) {
+      certModalImage.src = cert.imagePath || "";
+      certModalImage.alt = `${cert.title || "Certificate"} - ${cert.issuer || ""}`;
+    }
+    if (certModalOpenLink) {
+      certModalOpenLink.href = cert.imagePath || "#";
+    }
+    certModal.classList.add("open");
+    certModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
   }
 
-  const jobMarketGhBtn = document.getElementById("btn-gh-jobmarket");
-  if (jobMarketGhBtn) {
-    jobMarketGhBtn.href = config.projects.jobMarket.githubUrl || "#";
-    jobMarketGhBtn.target = "_blank";
-    jobMarketGhBtn.rel = "noopener noreferrer";
+  function closeCertModal() {
+    if (!certModal) return;
+    certModal.classList.remove("open");
+    certModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
   }
 
-  const superstoreGhBtn = document.getElementById("btn-gh-superstore");
-  if (superstoreGhBtn) {
-    superstoreGhBtn.href = config.projects.superstore.githubUrl || "#";
-    superstoreGhBtn.target = "_blank";
-    superstoreGhBtn.rel = "noopener noreferrer";
+  if (certModalCloseBtn) {
+    certModalCloseBtn.addEventListener("click", closeCertModal);
   }
+  if (certModal) {
+    certModal.addEventListener("click", (e) => {
+      if (e.target === certModal) closeCertModal();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && certModal && certModal.classList.contains("open")) {
+      closeCertModal();
+    }
+  });
+
+  const certImageFallbacks = {
+    excelAi: "assets/certificates/cert-excel-ai-skillcourse.jpg",
+    powerBi: "assets/certificates/cert-powerbi-skillcourse.jpg",
+    genAiAnalyst: "assets/certificates/cert-genai-simplilearn.jpg",
+    codsoftInternship: "assets/certificates/cert-codsoft-internship.jpg"
+  };
+
+  document.querySelectorAll(".cert-link-btn").forEach(trigger => {
+    trigger.addEventListener("click", (e) => {
+      e.preventDefault();
+      const key = trigger.getAttribute("data-cert-key");
+      const configCert = window.PORTFOLIO_CONFIG?.certifications?.[key];
+      const card = trigger.closest(".cert-card");
+
+      const cert = {
+        title: configCert?.title || card?.querySelector(".cert-title")?.textContent?.trim() || "Certificate",
+        issuer: configCert?.issuer || card?.querySelector(".cert-issuer")?.textContent?.trim() || "",
+        trainer: configCert?.trainer || "",
+        date: configCert?.date || card?.querySelector(".cert-date")?.textContent?.trim() || "",
+        certificateId: configCert?.certificateId || card?.querySelector(".cert-id-val")?.textContent?.trim() || "",
+        imagePath: configCert?.imagePath || certImageFallbacks[key] || ""
+      };
+
+      if (cert.imagePath) {
+        openCertModal(cert);
+      } else if (configCert?.certificateUrl) {
+        window.open(configCert.certificateUrl, "_blank", "noopener,noreferrer");
+      } else {
+        showToast(`Certificate ID ${cert.certificateId || ""} verified.`);
+      }
+    });
+  });
 }
 
 /* ==============================================================================
@@ -116,7 +210,7 @@ function initNavbarScrollAndSpy() {
         const id = entry.target.getAttribute("id");
         navLinks.forEach(link => {
           const href = link.getAttribute("href");
-          if (href === `#${id}` || (id === "about" && href === "#home")) {
+          if (href === `#${id}`) {
             link.classList.add("active");
           } else {
             link.classList.remove("active");
@@ -263,102 +357,108 @@ function initSkillsFilter() {
 }
 
 /* ==============================================================================
+   6B. PROJECTS TOOL FILTER
+   ============================================================================== */
+function initProjectsFilter() {
+  const filterBtns = document.querySelectorAll(".project-tab-btn");
+  const projectCards = document.querySelectorAll(".pcard");
+
+  if (!filterBtns.length || !projectCards.length) return;
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const filter = btn.getAttribute("data-filter");
+
+      projectCards.forEach(card => {
+        const tools = (card.getAttribute("data-tools") || "").split(" ");
+        if (filter === "all" || tools.includes(filter)) {
+          card.style.display = "flex";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    });
+  });
+}
+
+/* ==============================================================================
    7. PROJECT DEEP DIVE MODAL
    ============================================================================== */
 const PROJECT_MODAL_DATA = {
-  cricket: {
-    title: "ICC Men's Cricket World Cup 2023 Analysis",
-    subtitle: "End-to-End Tournament Analytics & Ball-by-Ball Insights",
-    tech: ["Python", "Pandas", "Matplotlib", "MySQL", "SQL", "Power BI"],
-    problem: "Analyzing tournament trends, phase-wise scoring behaviors (Powerplay vs. Death overs), team consistency, and player contributions across all 48 matches of the 2023 Men's Cricket World Cup.",
-    approach: [
-      "Extracted & cleaned ball-by-ball delivery datasets and match summaries with Pandas.",
-      "Handled null values, standardized team naming conventions, and calculated derived metrics (Run Rate, Dot Ball %, Bowling Economy, Win Margins).",
-      "Wrote complex MySQL queries leveraging CTEs, aggregations, and Window Functions (ROW_NUMBER, RANK) to discover tournament records.",
-      "Designed communicative visualizations showing how scoring run-rates escalated drastically in overs 45–50."
+  superstore: {
+    title: "E-Commerce Superstore Sales Analysis",
+    subtitle: "Retail Sales, Customer Behavior & Regional Profitability",
+    githubUrl: "https://github.com/Nilesh-Pardhi/E-Commerce-Sales-Analysis.git",
+    tech: ["Python", "Pandas", "NumPy", "Matplotlib", "SQL", "Power BI"],
+    problem: "Retail businesses generate large amounts of sales data, but without proper analysis, it becomes difficult to identify profitable products, understand customer purchasing patterns, track regional performance, and make informed business decisions.",
+    objectives: [
+      "Understand overall sales performance.",
+      "Identify profitable and loss-making products.",
+      "Analyze customer purchasing behavior.",
+      "Evaluate regional sales performance.",
+      "Identify monthly and yearly sales trends.",
+      "Understand category and sub-category performance."
     ],
-    sqlSnippet: `-- Phase-wise Tournament Scoring Rate using SQL CTE & CASE
-WITH MatchPhases AS (
-  SELECT 
-    match_id,
-    batting_team,
-    CASE 
-      WHEN over_num BETWEEN 1 AND 10 THEN 'Powerplay (1-10)'
-      WHEN over_num BETWEEN 11 AND 40 THEN 'Middle Overs (11-40)'
-      ELSE 'Death Overs (41-50)'
-    END AS match_phase,
-    total_runs,
-    is_wicket
-  FROM world_cup_deliveries
-)
-SELECT 
-  match_phase,
-  ROUND(SUM(total_runs) * 6.0 / COUNT(*), 2) AS run_rate_per_over,
-  COUNT(CASE WHEN is_wicket = 1 THEN 1 END) AS wickets_lost
-FROM MatchPhases
-GROUP BY match_phase
-ORDER BY run_rate_per_over DESC;`,
-    insights: [
-      "Average 1st innings total across all venues stood at 288.4 runs — an increase of +18.2 runs compared to the 2019 edition.",
-      "Death overs (overs 41-50) experienced an average run rate of 9.82 RPO for winning teams compared to 6.45 RPO for losing teams.",
-      "Pace bowlers accounted for 66% of total tournament dismissals, with spin bowlers dominating specifically during overs 15 to 35 in subcontinental venues."
-    ]
+    approach: [
+      "Cleaned and prepared raw sales data using Python.",
+      "Used Pandas for data manipulation.",
+      "Performed Exploratory Data Analysis (EDA).",
+      "Used SQL for business-related queries.",
+      "Created visualizations and Power BI dashboards.",
+      "Identified important KPIs and business insights."
+    ],
+    businessValue: "Helps retail businesses understand revenue and profitability patterns, identify underperforming products, improve sales strategies, and make data-driven decisions."
   },
   jobmarket: {
     title: "AI Job Market Intelligence Platform",
-    subtitle: "Tech & Data Role Demand Analysis Across 1,500+ Postings",
-    tech: ["Python", "Pandas", "MySQL", "SQL", "Matplotlib", "Exploratory Data Analysis"],
-    problem: "Understanding what skills, tools, and experience levels companies actually require for Data Analyst and related AI roles in the current hiring landscape.",
-    approach: [
-      "Collected and pre-processed 1,500+ verified job posting records.",
-      "Conducted text tokenization and regex extraction using Pandas to identify explicit skill mentions (SQL, Python, Power BI, Excel, Tableau, AWS).",
-      "Aggregated demand metrics using SQL to correlate job roles with skill stacks.",
-      "Filtered outliers and verified salary reporting distributions where valid compensation data existed."
+    subtitle: "Hiring Trends, Technical Skill Demand & Salary Patterns",
+    githubUrl: "https://github.com/Nilesh-Pardhi/AI_Job_Market_Intelligece_Platform.git",
+    tech: ["Python", "Pandas", "NumPy", "Matplotlib", "SQL", "Data Visualization"],
+    problem: "Students and job seekers often struggle to understand which technical skills are currently demanded by employers, which AI-related roles offer better opportunities, and what salary expectations exist in the job market.",
+    objectives: [
+      "Analyze AI-related job roles.",
+      "Identify the most demanded technical skills.",
+      "Understand salary distributions.",
+      "Explore job market trends.",
+      "Compare different job categories.",
+      "Identify skills that can help job seekers prepare for careers."
     ],
-    sqlSnippet: `-- Most In-Demand Skill Pairings for Data Analyst Roles
-SELECT 
-  s1.skill_name AS primary_skill,
-  s2.skill_name AS paired_skill,
-  COUNT(*) AS pairing_frequency
-FROM job_skills s1
-JOIN job_skills s2 ON s1.job_id = s2.job_id AND s1.skill_name < s2.skill_name
-WHERE s1.role_category = 'Data Analyst'
-GROUP BY s1.skill_name, s2.skill_name
-ORDER BY pairing_frequency DESC
-LIMIT 5;`,
-    insights: [
-      "Python and SQL are the most frequently requested tandem skills, appearing together in over 70% of analytical postings.",
-      "Data Analyst roles constituted 38% of all analyzed entry-to-mid career postings.",
-      "Business Intelligence tools (Power BI & Tableau) were requested in 56% of roles specifically emphasizing KPI reporting and executive communication."
-    ]
+    approach: [
+      "Processed and cleaned job market datasets.",
+      "Used Python and Pandas for data analysis.",
+      "Performed Exploratory Data Analysis (EDA).",
+      "Used SQL to answer business questions.",
+      "Analyzed salary and skill-demand patterns.",
+      "Created data visualizations to communicate findings."
+    ],
+    businessValue: "Helps students, job seekers, and career planners understand AI job market requirements and make more informed career development decisions."
   },
-  superstore: {
-    title: "Superstore Sales Analysis Dashboard",
-    subtitle: "Retail Sales, Margin & Regional Performance (9,994 Records)",
-    tech: ["Python", "Pandas", "SQL", "Power BI", "Excel", "Data Visualization"],
-    problem: "Analyzing retail store operational data to diagnose profitability leaks across regions, categories, and customer segments.",
-    approach: [
-      "Performed data cleansing, validation, and schema structuring on the 9,994 record Superstore dataset.",
-      "Validated key metrics in Python before building executive KPI cards in Power BI.",
-      "Developed DAX calculations for Year-over-Year sales growth, profit margins, and order fulfillment cycles.",
-      "Constructed interactive slicing by Region, State, Segment, and Product Category."
+  cricket: {
+    title: "ICC Men's Cricket World Cup 2023 Analysis",
+    subtitle: "Team Performance, Batting/Bowling Stats & Tournament Trends",
+    githubUrl: "https://github.com/Nilesh-Pardhi/ICC-World-Cup-2023-Analysis.git",
+    tech: ["Python", "Pandas", "SQL", "MySQL", "Power BI", "Matplotlib"],
+    problem: "Cricket teams, analysts, and sports enthusiasts need structured match statistics to compare team performance, evaluate player contributions, identify match-winning patterns, and understand tournament trends.",
+    objectives: [
+      "Analyze match outcomes.",
+      "Compare team performance.",
+      "Evaluate batting performance.",
+      "Analyze bowling statistics.",
+      "Identify top-performing players.",
+      "Understand winning patterns.",
+      "Explore tournament trends."
     ],
-    sqlSnippet: `-- Profit Drag Analysis: Sub-Categories with Negative Operating Margin
-SELECT 
-  category,
-  sub_category,
-  ROUND(SUM(sales), 2) AS total_sales,
-  ROUND(SUM(profit), 2) AS total_profit,
-  ROUND((SUM(profit) / SUM(sales)) * 100, 2) AS profit_margin_pct
-FROM superstore_orders
-GROUP BY category, sub_category
-HAVING total_profit < 0
-ORDER BY total_profit ASC;`,
-    insights: [
-      "Verified Executive KPIs: Total Sales of $2.30M, Net Profit of $286.40K across 793 Customers and ~5K orders (12.45% profit margin).",
-      "Technology proved the most profitable sector ($836K sales with $145K profit), whereas Furniture struggled due to severe discount discounting on Tables.",
-      "The 'Tables' sub-category alone caused a -$17.7K profitability drag due to average discount thresholds exceeding 20%."
-    ]
+    approach: [
+      "Cleaned and prepared match and delivery datasets.",
+      "Used Python and Pandas for data analysis.",
+      "Used SQL and MySQL for business queries.",
+      "Applied joins, aggregations, CTEs, subqueries, and window functions.",
+      "Created visualizations and developed Power BI-based analytical reporting."
+    ],
+    businessValue: "Helps cricket analysts and enthusiasts evaluate player performance, understand team strengths, compare match statistics, and identify performance patterns."
   }
 };
 
@@ -377,28 +477,31 @@ function initProjectModals() {
     document.getElementById("modal-subtitle").textContent = data.subtitle;
     document.getElementById("modal-problem").textContent = data.problem;
 
-    // Tech tags
     const techWrapper = document.getElementById("modal-tech-tags");
     techWrapper.innerHTML = data.tech.map(t => `<span class="tech-tag">${t}</span>`).join("");
 
-    // Approach list
+    const objectivesList = document.getElementById("modal-objectives-list");
+    objectivesList.innerHTML = data.objectives.map(item => `<li>${item}</li>`).join("");
+
     const approachList = document.getElementById("modal-approach-list");
     approachList.innerHTML = data.approach.map(item => `<li>${item}</li>`).join("");
 
-    // SQL Code snippet
-    const codeSnippet = document.getElementById("modal-code-snippet");
-    codeSnippet.textContent = data.sqlSnippet;
+    const businessValueEl = document.getElementById("modal-business-value");
+    businessValueEl.textContent = data.businessValue;
 
-    // Key Insights list
-    const insightsList = document.getElementById("modal-insights-list");
-    insightsList.innerHTML = data.insights.map(item => `<li>${item}</li>`).join("");
+    const ghLink = document.getElementById("modal-github-link");
+    if (ghLink && data.githubUrl) {
+      ghLink.href = data.githubUrl;
+    }
 
     modalBackdrop.classList.add("open");
+    modalBackdrop.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
   }
 
   function closeModal() {
     modalBackdrop.classList.remove("open");
+    modalBackdrop.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
   }
 
@@ -521,7 +624,7 @@ function initContactForm() {
     `;
 
     const config = window.PORTFOLIO_CONFIG?.contactForm || {};
-    const recipient = config.recipientEmail || "pardhinilesh0591@gmail.com";
+    const recipient = config.recipientEmail || "npardhi83@gmail.com";
     const endpoint = config.endpoint || "/api/contact";
 
     const submissionTimestamp = new Date().toLocaleString("en-US", {

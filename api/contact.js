@@ -218,7 +218,7 @@ export default async function handler(req, res) {
 
   // 7. Verify Server-Side Resend Configuration
   const apiKey = process.env.RESEND_API_KEY;
-  const recipientEmail = process.env.CONTACT_EMAIL || "pardhinilesh0591@gmail.com";
+  const recipientEmail = process.env.CONTACT_EMAIL || "npardhi83@gmail.com";
   // Default to onboarding@resend.dev for testing if RESEND_FROM_EMAIL is not yet set
   const senderEmail = process.env.RESEND_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>";
 
